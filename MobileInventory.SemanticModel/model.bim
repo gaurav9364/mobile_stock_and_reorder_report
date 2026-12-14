@@ -1,0 +1,187 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Stock\",\"CsvPath\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "CsvPath",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]",
+        "kind": "m",
+        "lineageTag": "06e20edd-c8aa-40ab-987f-1ebccf995ea4"
+      }
+    ],
+    "sourceQueryCulture": "en-IN",
+    "tables": [
+      {
+        "name": "Stock",
+        "columns": [
+          {
+            "name": "Store",
+            "dataType": "string",
+            "lineageTag": "cc27c2f8-f874-4475-b4cd-e78aa6a2e805",
+            "sourceColumn": "Store",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Model",
+            "dataType": "string",
+            "lineageTag": "4b8bebee-99c2-49ec-9406-c32ca447c89e",
+            "sourceColumn": "Model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Opening stock",
+            "dataType": "int64",
+            "lineageTag": "e591c925-7c4b-452a-9eaa-bce085467267",
+            "sourceColumn": "Opening stock",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Received units",
+            "dataType": "int64",
+            "lineageTag": "07d958e7-385f-4c97-950b-6f03642cd082",
+            "sourceColumn": "Received units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units sold",
+            "dataType": "int64",
+            "lineageTag": "b091b6d8-bce1-47ba-8722-642eec8c113d",
+            "sourceColumn": "Units sold",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Remaining stock",
+            "dataType": "int64",
+            "lineageTag": "762ca144-912d-4d40-bb93-6e76396073bc",
+            "sourceColumn": "Remaining stock",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Reorder level",
+            "dataType": "int64",
+            "lineageTag": "620a5eaa-a8ca-49f0-8329-4fad3dec9cd6",
+            "sourceColumn": "Reorder level",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Target stock",
+            "dataType": "int64",
+            "lineageTag": "fdefbee3-d96d-4898-837b-c8173aabfec3",
+            "sourceColumn": "Target stock",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "lineageTag": "a2f3f232-7ba5-401c-ba9c-f8d8e6fb29fd",
+            "sourceColumn": "Status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Suggested units",
+            "dataType": "int64",
+            "lineageTag": "1a0fbe25-57fd-4df7-adb7-0324bfb3f89d",
+            "sourceColumn": "Suggested units",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "75b5a6b7-3203-4750-b5d8-9cbee5e41429",
+        "measures": [
+          {
+            "name": "Phones on hand",
+            "expression": "SUM ( Stock[Remaining stock] )",
+            "formatString": "#,##0",
+            "lineageTag": "44fb3ae2-d3ba-484f-a326-9edf6685b667"
+          },
+          {
+            "name": "Positions to reorder",
+            "expression": "COALESCE ( COUNTROWS ( FILTER ( Stock, Stock[Suggested units] > 0 ) ), 0 )",
+            "formatString": "#,##0",
+            "lineageTag": "92975053-1ed9-444e-8942-c095312e0284"
+          },
+          {
+            "name": "Suggested order",
+            "expression": "SUM ( Stock[Suggested units] )",
+            "formatString": "#,##0",
+            "lineageTag": "8c5204a0-24ae-4892-986f-75dc98a39c5c"
+          },
+          {
+            "name": "Stockouts",
+            "expression": "COALESCE ( CALCULATE ( COUNTROWS ( Stock ), KEEPFILTERS ( Stock[Status] = \"Out of stock\" ) ), 0 )",
+            "formatString": "#,##0",
+            "lineageTag": "13cd4beb-1a63-42c2-ae03-2d68048c7a4c"
+          },
+          {
+            "name": "June units sold",
+            "expression": "SUM ( Stock[Units sold] )",
+            "formatString": "#,##0",
+            "lineageTag": "644b0e5d-4299-4b1f-915b-e6ccf17d052b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stock",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"Store\", \"Model\", \"Opening stock\", \"Received units\", \"Units sold\", \"Remaining stock\", \"Reorder level\", \"Target stock\", \"Status\", \"Suggested units\"}, {",
+                "        {\"Palam Vihar\", \"Core 5G\", 24, 14, 25, 13, 8, 18, \"Healthy\", 0},",
+                "        {\"Palam Vihar\", \"Lite 5G\", 17, 11, 19, 9, 6, 16, \"Healthy\", 0},",
+                "        {\"Palam Vihar\", \"Mini 5G\", 2, 1, 0, 3, 4, 12, \"Reorder\", 9},",
+                "        {\"Palam Vihar\", \"Plus 5G\", 14, 10, 16, 8, 6, 16, \"Healthy\", 0},",
+                "        {\"Palam Vihar\", \"Pro 5G\", 8, 9, 15, 2, 5, 15, \"Reorder\", 13},",
+                "        {\"Palam Vihar\", \"Ultra 5G\", 9, 5, 7, 7, 4, 14, \"Healthy\", 0},",
+                "        {\"Sector 14\", \"Core 5G\", 20, 18, 33, 5, 8, 18, \"Reorder\", 13},",
+                "        {\"Sector 14\", \"Lite 5G\", 15, 16, 28, 3, 6, 16, \"Reorder\", 13},",
+                "        {\"Sector 14\", \"Plus 5G\", 18, 12, 21, 9, 6, 16, \"Healthy\", 0},",
+                "        {\"Sector 14\", \"Pro 5G\", 8, 11, 19, 0, 5, 15, \"Out of stock\", 15},",
+                "        {\"Sector 14\", \"Ultra 5G\", 14, 7, 10, 11, 4, 14, \"Healthy\", 0},",
+                "        {\"Sector 29\", \"Core 5G\", 21, 17, 30, 8, 8, 18, \"Reorder\", 10},",
+                "        {\"Sector 29\", \"Lite 5G\", 22, 14, 24, 12, 6, 16, \"Healthy\", 0},",
+                "        {\"Sector 29\", \"Plus 5G\", 12, 9, 15, 6, 6, 16, \"Reorder\", 10},",
+                "        {\"Sector 29\", \"Pro 5G\", 7, 8, 12, 3, 5, 15, \"Reorder\", 12},",
+                "        {\"Sector 29\", \"Ultra 5G\", 13, 8, 12, 9, 4, 14, \"Healthy\", 0},",
+                "        {\"Sohna Road\", \"Core 5G\", 23, 17, 30, 10, 8, 18, \"Healthy\", 0},",
+                "        {\"Sohna Road\", \"Lite 5G\", 21, 17, 31, 7, 6, 16, \"Healthy\", 0},",
+                "        {\"Sohna Road\", \"Plus 5G\", 21, 12, 21, 12, 6, 16, \"Healthy\", 0},",
+                "        {\"Sohna Road\", \"Pro 5G\", 10, 9, 14, 5, 5, 15, \"Reorder\", 10},",
+                "        {\"Sohna Road\", \"Ultra 5G\", 7, 7, 10, 4, 4, 14, \"Reorder\", 10}",
+                "    }),",
+                "    Source = if CsvPath = null or Text.Trim(CsvPath) = \"\" then Snapshot else",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(Text.Trim(CsvPath)), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Source, {\"Store\", \"Model\", \"Opening stock\", \"Received units\", \"Units sold\", \"Remaining stock\", \"Reorder level\", \"Target stock\", \"Status\", \"Suggested units\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"Store\", type text}, {\"Model\", type text}, {\"Opening stock\", Int64.Type}, {\"Received units\", Int64.Type}, {\"Units sold\", Int64.Type}, {\"Remaining stock\", Int64.Type}, {\"Reorder level\", Int64.Type}, {\"Target stock\", Int64.Type}, {\"Status\", type text}, {\"Suggested units\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

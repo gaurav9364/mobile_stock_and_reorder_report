@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MobileInventory"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eb50de7f-8d6b-488d-9d15-78cb2832482b"
+  }
+}

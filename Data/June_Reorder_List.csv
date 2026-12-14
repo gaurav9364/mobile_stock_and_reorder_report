@@ -1,0 +1,11 @@
+store,model,remaining_stock,reorder_level,target_stock,status,suggested_units
+Sector 14,Pro 5G,0,5,15,Out of stock,15
+Palam Vihar,Pro 5G,2,5,15,Reorder,13
+Sector 14,Lite 5G,3,6,16,Reorder,13
+Sector 29,Pro 5G,3,5,15,Reorder,12
+Palam Vihar,Mini 5G,3,4,12,Reorder,9
+Sohna Road,Ultra 5G,4,4,14,Reorder,10
+Sector 14,Core 5G,5,8,18,Reorder,13
+Sohna Road,Pro 5G,5,5,15,Reorder,10
+Sector 29,Plus 5G,6,6,16,Reorder,10
+Sector 29,Core 5G,8,8,18,Reorder,10

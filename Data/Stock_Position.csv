@@ -1,0 +1,22 @@
+Store,Model,Opening stock,Received units,Units sold,Remaining stock,Reorder level,Target stock,Status,Suggested units
+Palam Vihar,Core 5G,24,14,25,13,8,18,Healthy,0
+Palam Vihar,Lite 5G,17,11,19,9,6,16,Healthy,0
+Palam Vihar,Mini 5G,2,1,0,3,4,12,Reorder,9
+Palam Vihar,Plus 5G,14,10,16,8,6,16,Healthy,0
+Palam Vihar,Pro 5G,8,9,15,2,5,15,Reorder,13
+Palam Vihar,Ultra 5G,9,5,7,7,4,14,Healthy,0
+Sector 14,Core 5G,20,18,33,5,8,18,Reorder,13
+Sector 14,Lite 5G,15,16,28,3,6,16,Reorder,13
+Sector 14,Plus 5G,18,12,21,9,6,16,Healthy,0
+Sector 14,Pro 5G,8,11,19,0,5,15,Out of stock,15
+Sector 14,Ultra 5G,14,7,10,11,4,14,Healthy,0
+Sector 29,Core 5G,21,17,30,8,8,18,Reorder,10
+Sector 29,Lite 5G,22,14,24,12,6,16,Healthy,0
+Sector 29,Plus 5G,12,9,15,6,6,16,Reorder,10
+Sector 29,Pro 5G,7,8,12,3,5,15,Reorder,12
+Sector 29,Ultra 5G,13,8,12,9,4,14,Healthy,0
+Sohna Road,Core 5G,23,17,30,10,8,18,Healthy,0
+Sohna Road,Lite 5G,21,17,31,7,6,16,Healthy,0
+Sohna Road,Plus 5G,21,12,21,12,6,16,Healthy,0
+Sohna Road,Pro 5G,10,9,14,5,5,15,Reorder,10
+Sohna Road,Ultra 5G,7,7,10,4,4,14,Reorder,10

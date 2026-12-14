@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "22e4f6912a6980d6fd59",
+  "position": {
+    "x": 24,
+    "y": 877,
+    "z": 11000,
+    "width": 1392,
+    "height": 35,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Reorder when stock is at or below the threshold. Suggested order restores stock to its target. Negative stock is flagged for review.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#153B48",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
